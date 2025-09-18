@@ -2,21 +2,49 @@ apps:
   - name: app1
     image: nginx:1.25
     port: 80
-    host: app1.gorkac.com
     replicas: 2
+    enableHpa: true
+    ingress:
+      enabled: true
+      host: app1.gorkac.com
+      path: /
+    serviceSuffix: svc
     config:
       WELCOME_MSG: "Hello from App1"
+
   - name: app2
     image: httpd:2.4
     port: 80
-    host: app2.gorkac.com
     replicas: 1
+    enableHpa: false
+    ingress:
+      enabled: true
+      host: app2.gorkac.com
+      path: /
+    serviceSuffix: svc
     config:
       WELCOME_MSG: "Hello from App2"
+
   - name: app3
-    image: node:20
-    port: 3000
-    host: app3.gorkac.com
+    image: nginx:alpine
+    port: 80
     replicas: 1
+    enableHpa: false
+    ingress:
+      enabled: true
+      host: app3.gorkac.com
+      path: /
+    serviceSuffix: svc
     config:
       WELCOME_MSG: "Hello from App3"
+
+  - name: app4
+    image: busybox
+    port: 80
+    replicas: 1
+    enableHpa: false
+    ingress:
+      enabled: true
+      host: app1.gorkac.com  
+      path: /site             
+    shareServiceWith: app1

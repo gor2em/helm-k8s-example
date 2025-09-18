@@ -1,8 +1,9 @@
 {{- range .Values.apps }}
+{{- if not .shareServiceWith }}
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .name }}
+  name: {{ .name }}-svc
 spec:
   type: ClusterIP
   selector:
@@ -12,4 +13,5 @@ spec:
       targetPort: {{ .port }}
       protocol: TCP
 ---
+{{- end }}
 {{- end }}
